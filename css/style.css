@@ -1,0 +1,53 @@
+
+body { 
+    background-color: #5bd433fa; 
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card { 
+    border-radius: 15px; 
+    border: none; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+}
+
+.table-container { 
+    background: white; 
+    border-radius: 15px; 
+    padding: 25px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background-color: #006633 !important; 
+    border: none !important;
+}
+
+.btn-primary:hover {
+    background-color: #004d26 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.text-upc {
+    color: #006633;
+    font-weight: bold;
+}
+
+
+.table thead {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-dark {
+    background-color: #212529;
+}
+
+
+.alert-success {
+    background-color: #e9f5ee !important;
+}
+
+#promedioTotal {
+    color: #006633;
+}

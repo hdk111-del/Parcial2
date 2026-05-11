@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet - Helena Rubio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="listar()">
+
+    <div class="container py-3">
+        <div class="text-center mb-5 text-white">
+            <h1 class="display-4 fw-bold">CampusNet</h1>
+            <p class="h4">Registro Académico de la UPC</p>
+        </div>
+
+        <div class="card p-4 mb-5">
+            <h4 class="mb-4 text-upc">Nuevo Registro de Estudiante</h4>
+            <form action="javascript:registrarEstudiante();" id="formCampus">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Código</label>
+                        <input type="text" id="codigoId" class="form-control" placeholder="Ej: 101" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Nombre Completo</label>
+                        <input type="text" id="nombreId" class="form-control" placeholder="Nombres y Apellidos" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Programa</label>
+                        <input type="text" id="programaId" class="form-control" placeholder="Ej: ADSO" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Nota Final</label>
+                        <input type="number" id="notaId" step="0.1" min="0" max="5" class="form-control" placeholder="0.0 - 5.0" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Modalidad</label>
+                        <select id="modalidadId" class="form-select" onchange="actualizarLabel()">
+                            <option value="P">Presencial (+0.5)</option>
+                            <option value="V">Virtual (+0.3)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold" id="labelDatoExtra">Salón</label>
+                        <input type="text" id="datoExtraId" class="form-control" placeholder="Ej: 302" required>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">REGISTRAR EN CAMPUSNET</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <h4 class="mb-3 text-upc">Listado de Notas Registradas</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Programa</th>
+                            <th>Modalidad</th>
+                            <th>Nota Def.</th>
+                            <th>Ubicación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaBody">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-success d-flex justify-content-between align-items-center mt-4 border-0 shadow-sm">
+                <span class="h5 mb-0 fw-bold text-dark">Promedio General del Grupo:</span>
+                <span id="promedioTotal" class="h2 mb-0 fw-bold" style="color: #006633;">0.0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="model/Estudiante.js"></script>
+    <script src="model/Presencial.js"></script>
+    <script src="model/Virtual.js"></script>
+    <script src="controller/main.js"></script>
+
+    <script>
+        function actualizarLabel() {
+            const mod = document.getElementById("modalidadId").value;
+            const label = document.getElementById("labelDatoExtra");
+            const input = document.getElementById("datoExtraId");
+            
+            if(mod === 'P') {
+                label.innerText = "Salón";
+                input.placeholder = "Ej: 302";
+            } else {
+                label.innerText = "Plataforma";
+                input.placeholder = "Ej: Google Meet";
+            }
+        }
+    </script>
+</body>
+</html>
